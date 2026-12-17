@@ -13,9 +13,12 @@ resource "aws_subnet" "public_subnets" {
   cidr_block        = each.value.cidr
   availability_zone = each.value.az
 
-  tags = {
-    Name = "${var.project_name} Public ${each.key}"
-  }
+  tags = merge(
+    {
+      Name = "${var.project_name} Public ${each.key}"
+    },
+    var.public_subnet_tags
+  )
 }
 
 resource "aws_subnet" "private_subnets" {
@@ -25,9 +28,12 @@ resource "aws_subnet" "private_subnets" {
   cidr_block        = each.value.cidr
   availability_zone = each.value.az
 
-  tags = {
-    Name = "${var.project_name} Private ${each.key}"
-  }
+  tags = merge(
+    {
+      Name = "${var.project_name} Private ${each.key}"
+    },
+    var.private_subnet_tags
+  )
 }
 
 resource "aws_internet_gateway" "gw" {

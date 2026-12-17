@@ -29,6 +29,18 @@ variable "private_subnets" {
   }))
 }
 
+variable "public_subnet_tags" {
+  description = "Additional tags for public subnets"
+  type        = map(string)
+  default     = {}
+}
+
+variable "private_subnet_tags" {
+  description = "Additional tags for private subnets"
+  type        = map(string)
+  default     = {}
+}
+
 variable "internet_gateway_name" {
   description = "Internet Gateway name"
   type        = string

@@ -39,6 +39,24 @@ module "vpc" {
 }
 ```
 
+If using Kubernetes, provide tags so the AWS Load Balancer Controller can discover the which subnets to use when creating AWS load balancers.
+
+```hcl
+module "vpc" {
+  source = "git::https://github.com/AbulSyed/aws-terraform-modules.git//vpc"
+
+  # Existing configuration...
+  public_subnet_tags = {
+    "kubernetes.io/role/elb" = "1"
+  }
+  private_subnet_tags = {
+    "kubernetes.io/role/internal-elb" = "1"
+  }
+}
+```
+
+Note: above not required for ECS as ALB is provision via Terraform and subnets configured there.
+
 ```hcl
 locals {
   public_subnets = {
