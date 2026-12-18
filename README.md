@@ -202,3 +202,13 @@ module "auth_cloudwatch" {
   env                = "dev"
 }
 ```
+
+## EKS
+
+```hcl
+module "eks" {
+  source = "git::https://github.com/AbulSyed/aws-terraform-modules.git//eks"
+
+  project_name = "Project"
+}
+```
